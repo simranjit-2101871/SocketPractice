@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Socket Practice Frontend</h1>
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"
+        integrity="sha384-mkQ3/7FUtcGyoppY6bz/PORYoGqOl7/aSUMn2ymDOJcapfS6PHqxhRTMh1RR0Q6+"
+        crossorigin="anonymous"></script>
+    <script>
+        const socket = io('http://localhost:3000');
+
+        socket.on('connect', () => {
+            console.log('Socket connected:', socket.id);
+            // send a test message to server once connected
+            socket.emit('message', 'Hello from client');
+        });
+
+        socket.on('welcome', (msg) => {
+            console.log('Received welcome from server:', msg);
+        });
+
+        socket.on("bradcastTesting",(id)=>{
+            console.log("Broadcast message from server:",id);
+        })
+
+        socket.on('connect_error', (err) => {
+            console.error('Socket connect error:', err);
+        });
+
+        
+
+        // helpful debug: show when socket disconnects
+        socket.on('disconnect', (reason) => {
+            console.log('Socket disconnected:', reason);
+        });
+    </script>
+
+</body>
+
+</html>
